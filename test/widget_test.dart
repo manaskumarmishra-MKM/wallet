@@ -56,6 +56,9 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      // On short screens the lazy list drops the button after scrolling down.
+      await tester.drag(find.byType(ListView), const Offset(0, 1000));
+      await tester.pumpAndSettle();
       await tap('Withdraw cashback');
       await tap('Confirm withdrawal');
       expect(find.text('Enter an amount'), findsOneWidget);
