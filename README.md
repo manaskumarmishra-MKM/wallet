@@ -2,9 +2,6 @@
 
 Internship assignment: a redesign of the European Pay (EU Pay) Loyalty Wallet screen. Mock data only. Not an official app.
 
-## Status
-Source written. **Not yet analysed, tested, built or run on a device.**
-
 ## Features
 - Points and cashback shown separately, with no conversion rate
 - Withdrawal with validation, confirmation, loading, success and failure states
@@ -27,7 +24,9 @@ Flutter stable with Dart 3.5 or newer. No third-party runtime packages; `flutter
 ## Build with GitHub Actions (free)
 1. Create a GitHub repository and push the contents of this folder, including `.github`.
 2. Open **Actions → Build APK** and wait for it to finish.
-3. Download the `loyalty-wallet-apk` artifact and unzip it.
+3. Download the APK from the Releases page.
+
+Direct APK download (after a successful build): https://github.com/manaskumarmishra-MKM/wallet/releases/latest/download/app-release.apk
 
 ## Build locally
     flutter create --platforms=android --org com.studysaathi --project-name loyalty_wallet .
@@ -41,19 +40,14 @@ Flutter stable with Dart 3.5 or newer. No third-party runtime packages; `flutter
 ## Install
 Copy `app-release.apk` to the phone, open it and allow installation from that source. Or run `adb install app-release.apk`. It is signed with the debug key, which is fine for evaluation but not for the Play Store.
 
-## Devices tested
-None yet. Fill in after testing:
-
-| Device | Android | Resolution | Result |
-|---|---|---|---|
-| | | | |
-
-## Screenshots
-To be added after the first run.
+## Testing
+Automated tests run in GitHub Actions, including two screen sizes (320x568 and 412x915). I have not yet tested on a phone or emulator.
 
 ## Assumptions and limitations
-- The brand colour is a placeholder. No official colours, fonts or logo were verified.
-- The original Loyalty Wallet screen was not seen.
-- Membership tiers, benefits, the €5 minimum and the referral code are invented for the demo.
-- The withdrawable balance is treated as cashback in euros.
-- Sharing is simulated. State resets when the app restarts.
+- Colours come from the assignment brief. Official fonts and logo are not used.
+- I did not see the original Loyalty Wallet screen, so this design is not based on it.
+- Membership tiers, benefits, the €5 minimum and the referral code are made up for the demo.
+- Cashback is treated as euros that can be withdrawn. Points cannot.
+- Sharing and withdrawal are simulated. Data resets when the app restarts.
+- The APK is signed with a debug key.
+- Newer Flutter versions mark `material.dart` as deprecated. I have not moved to `material_ui`.
